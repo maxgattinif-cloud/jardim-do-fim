@@ -7,7 +7,7 @@ import { aiLoadouts, availableDefs, sanitizeLevels, sanitizeLoadout, soloDeck } 
 import { COSMETIC_BY_ID, DEFAULT_AURA, DEFAULT_SHOT } from "../data/cosmetics";
 import { DEF_IDS, type DefId } from "../data/defenders";
 import { getLevel, type Mod } from "../data/levels";
-import { AI_NAMES, CHOICE_MIN_PLAYERS, MAX_PLAYERS, PROTOCOL_VERSION, SEAT_COLORS, sanitizeName, slotsFor } from "../data/rules";
+import { AI_NAMES, CHOICE_MIN_PLAYERS, FINAL_LEVEL, MAX_PLAYERS, PROTOCOL_VERSION, SEAT_COLORS, sanitizeName, slotsFor } from "../data/rules";
 import { ROLE_ORDER, roleOf } from "../data/roles";
 import type { Cmd, MatchCfg, Mode, RoleId, SeatCfg } from "../game/types";
 import { HOST_ID, randomId, type Bus } from "./bus";
@@ -152,7 +152,7 @@ export class HostSession {
   /* ---- configuração da sala (somente no lobby) ---- */
   configure(o: { level?: number; mode?: Mode; mods?: Mod[]; emphasis?: string[]; seed?: number; rewardMul?: number }) {
     if (this.phase !== "lobby") return;
-    if (o.level !== undefined) this.level = Math.max(0, Math.min(50, Math.floor(o.level)));
+    if (o.level !== undefined) this.level = Math.max(0, Math.min(FINAL_LEVEL, Math.floor(o.level)));
     if (o.mode) this.mode = o.mode;
     if (o.mods) this.mods = o.mods;
     if (o.emphasis) this.emphasis = o.emphasis;
