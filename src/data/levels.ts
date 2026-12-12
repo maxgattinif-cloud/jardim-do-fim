@@ -74,6 +74,11 @@ export const BIOMES: BiomeDef[] = [
   { id: 2, name: "Floresta Mutante", blurb: "Noite permanente, raízes vivas e esporos luminosos. Nada fica onde estava.", boss: "Titã das Raízes", levels: [21, 30], sky: ["#0b0620", "#2b1c50"], ground: ["#263a4a", "#1c2c3b"], line: "rgba(200,130,255,.11)", accent: "#b98bff", fog: "rgba(160,110,230,.10)", prop: "mushrooms", body: "eclipse", music: "floresta" },
   { id: 3, name: "Deserto das Cinzas", blurb: "Dunas, ruínas e vulcões. O calor e a areia reescrevem o campo.", boss: "Colosso das Cinzas", levels: [31, 40], sky: ["#2a1010", "#7a3218"], ground: ["#6b5030", "#4a3826"], line: "rgba(255,210,140,.10)", accent: "#ffb347", fog: "rgba(255,180,110,.09)", prop: "dunes", body: "ember", music: "deserto" },
   { id: 4, name: "Dimensão do Caos", blurb: "Ilhas flutuantes, portais e um céu que não obedece à geometria.", boss: "Devorador dos Mundos", levels: [41, 50], sky: ["#0a0420", "#3b1768"], ground: ["#342650", "#241a3e"], line: "rgba(210,150,255,.14)", accent: "#ff7ae0", fog: "rgba(200,120,255,.10)", prop: "portals", body: "cosmos", music: "caos" },
+  { id: 5, name: "Abismo Cristalino", blurb: "Cavernas de cristal refletem ataques e escondem ameaças.", boss: "Arconte Prismático", levels: [51, 60], sky: ["#071d35", "#145b78"], ground: ["#254c61", "#142f43"], line: "rgba(130,220,255,.13)", accent: "#79e3ff", fog: "rgba(110,210,255,.12)", prop: "ruins", body: "cosmos", music: "abismo" },
+  { id: 6, name: "Pântano da Praga", blurb: "Parasitas e toxinas ameaçam cada espaço do jardim.", boss: "Matriarca da Praga", levels: [61, 70], sky: ["#101b12", "#40552a"], ground: ["#35452a", "#202c1c"], line: "rgba(190,230,110,.10)", accent: "#b9df65", fog: "rgba(150,190,90,.13)", prop: "mushrooms", body: "swamp", music: "praga" },
+  { id: 7, name: "Tempestade Eterna", blurb: "Ventos violentos e criaturas aéreas mudam o ritmo do combate.", boss: "Arauto da Tempestade", levels: [71, 80], sky: ["#101b3b", "#315b88"], ground: ["#33445c", "#1d2b43"], line: "rgba(150,205,255,.12)", accent: "#8dcaff", fog: "rgba(140,190,255,.12)", prop: "trees", body: "eclipse", music: "tempestade" },
+  { id: 8, name: "Reino Congelado", blurb: "O gelo reduz o ritmo e transforma o posicionamento em sobrevivência.", boss: "Imperador Glacial", levels: [81, 90], sky: ["#16334c", "#5d91ad"], ground: ["#496d80", "#294455"], line: "rgba(210,245,255,.14)", accent: "#c3f1ff", fog: "rgba(200,240,255,.15)", prop: "ruins", body: "eclipse", music: "glacial" },
+  { id: 9, name: "O Último Jardim", blurb: "Todas as ameaças convergem para a batalha que decide o destino do mundo.", boss: "O Coração do Murchar", levels: [91, 100], sky: ["#210b2a", "#641d49"], ground: ["#493047", "#26172f"], line: "rgba(255,130,190,.15)", accent: "#ff83b8", fog: "rgba(230,100,170,.13)", prop: "flowers", body: "cosmos", music: "ultimo" },
 ];
 
 export type WaveKind = "normal" | "survival" | "massive" | "protect" | "elite" | "coordinated" | "ambush" | "boss";
@@ -103,6 +108,11 @@ const NAMES: string[][] = [
   ["Primeira Sombra", "Esporos Azuis", "Raiz que Cresce", "Camuflagem", "Ataque por Trás", "Copa Fechada", "Duas Frentes", "Fungos Mutantes", "Coração da Floresta", "O Titã das Raízes"],
   ["Areia Fina", "Pedra que Canta", "Duna Móvel", "Calor Branco", "Ruína Enterrada", "Tempestade", "Rio de Lava", "Blindados", "Cinzas do Céu", "O Colosso das Cinzas"],
   ["Primeiro Portal", "Ilha sem Chão", "Rotas Trocadas", "Eco de Mundos", "Enxame Coordenado", "Tempo Dobrado", "Três Portais", "Guardas do Devorador", "Antes do Fim", "O Devorador dos Mundos"],
+  ["Fenda Azul", "Reflexos Hostis", "Cristais Vivos", "Luz Partida", "Guardas Prismáticos", "Câmara Espelhada", "Estilhaços do Abismo", "Prisma Instável", "Arconte Desperto", "O Arconte Prismático"],
+  ["Água Contaminada", "Esporos Tóxicos", "Ninho Parasita", "Raízes Doentes", "Febre Verde", "Colônia Infectada", "Pântano Faminto", "Praga em Marcha", "Mãe dos Parasitas", "A Matriarca da Praga"],
+  ["Ventos Cortantes", "Asas na Névoa", "Raios Distantes", "Céu Partido", "Mergulho da Tempestade", "Linhas em Movimento", "Nuvem Elétrica", "Caçada Aérea", "Olho da Tormenta", "O Arauto da Tempestade"],
+  ["Primeira Geada", "Ponte de Gelo", "Armadura Glacial", "Nevasca", "Solo Escorregadio", "Cristais de Frio", "Muralha Congelada", "Sopro do Inverno", "Trono de Gelo", "O Imperador Glacial"],
+  ["Última Semente", "Ecos do Passado", "Praga e Fogo", "O Céu Desaba", "Cinco Ameaças", "Jardim em Ruínas", "Coração Exposto", "A Última Defesa", "Antes do Silêncio", "O Coração do Murchar"],
 ];
 
 const MOD_POOLS: Mod[][] = [
@@ -110,6 +120,11 @@ const MOD_POOLS: Mod[][] = [
   ["nevoa", "chuva", "estreito", "surpresa"],
   ["noite", "nevoa", "rochoso", "surpresa", "inversao"],
   ["calor", "rochoso", "noite", "enxame", "portais"],
+  ["portais", "inversao", "surpresa", "enxame", "noite"],
+  ["nevoa", "rochoso", "inversao", "enxame"],
+  ["noite", "surpresa", "calor", "nevoa"],
+  ["chuva", "inversao", "surpresa", "enxame"],
+  ["noite", "nevoa", "rochoso", "estreito"],
   ["portais", "inversao", "surpresa", "enxame", "noite"],
 ];
 
@@ -119,9 +134,14 @@ const EMPHASIS: EnemyId[][] = [
   ["ninja", "sombras", "mutante", "raizes"],
   ["areias", "vulcanico", "blindado_elite", "radioativo"],
   ["portais_senhor", "mutante", "general", "colossal"],
+  ["fantasma", "magico", "escudeiro_aura", "magnetico"],
+  ["venenoso", "parasita", "invocador", "radioativo"],
+  ["tempestade", "mariposa", "arqueiro", "cavaleiro_ossos"],
+  ["congelante", "congelado", "fantasma", "blindado_elite"],
+  ["devorador", "mutante", "colossal", "general"],
 ];
 
-const BOSSES: EnemyId[] = ["guardiao_apodrecido", "rei_lodo", "tita_raizes", "colosso_cinzas", "devorador_mundos"];
+const BOSSES: EnemyId[] = ["guardiao_apodrecido", "rei_lodo", "tita_raizes", "colosso_cinzas", "devorador_mundos", "titan", "rei_lodo", "rainha", "titan", "murchar"];
 
 const INTROS: string[][] = [
   ["Plante Geradoras e proteja o santuário.", "Combine ataque e defesa na mesma linha.", "Trilhas aceleram quem passa por elas.", "Aproveite a chuva para montar a economia.", "Pedras bloqueiam tiros: reposicione.", "Use classes diferentes para as sinergias.", "Espinhos e muralhas compram tempo.", "Inimigos rápidos chegam por várias linhas.", "Prepare tudo: o chefe vem a seguir.", "CHEFE: o Guardião Apodrecido desperta."],
@@ -129,6 +149,11 @@ const INTROS: string[][] = [
   ["Sombras camuflam alguns inimigos.", "Esporos luminosos revelam o perigo.", "Raízes bloqueiam casas no meio da luta.", "Ataque revelado só quando chega perto.", "Grupos entram por trás com aviso.", "Concentre fogo nas poucas linhas livres.", "Ataques simultâneos em várias linhas.", "Inimigos mudam de comportamento.", "A floresta inteira se contrai.", "CHEFE: o Titã das Raízes racha o solo."],
   ["Casas de lava exigem plantas resistentes.", "Pedras interceptam projéteis.", "Obstáculos surgem durante as ondas.", "Onda de calor fere plantas comuns.", "Ruínas guardam cristais de poder.", "Tempestade de areia encurta o alcance.", "Lava e gelo no mesmo tabuleiro.", "Blindados protegem os menores.", "O céu cai em cinzas.", "CHEFE: o Colosso das Cinzas se levanta."],
   ["Inimigos entram por portais no meio do campo.", "Ilhas flutuantes mudam as rotas.", "Inversão temporária: reaja rápido.", "Habilidades combinadas aparecem.", "Ondas coordenadas em todas as linhas.", "Eclipse turbina Geradoras de eclipse.", "Três portais ativos ao mesmo tempo.", "Destrua os guardas antes do chefe.", "Tudo que aprendeu, agora.", "EVENTO FINAL: o Devorador dos Mundos."],
+  ["Cristais reforçam ameaças distantes.", "Alguns inimigos resistem a ataques frontais.", "Quebre a formação antes de avançar.", "A névoa esconde reflexos perigosos.", "Blindados protegem os prismáticos.", "Mude o foco para abrir caminho.", "A arena se fragmenta.", "Ataques chegam por rotas alternadas.", "O Arconte reúne sua energia.", "CHEFE: o Arconte Prismático."],
+  ["A contaminação se espalha pelo campo.", "Elimine os venenosos antes que avancem.", "Parasitas enfraquecem defesas próximas.", "Proteja as plantas mais importantes.", "A praga acelera em grupos.", "Invocadores chamam reforços.", "O terreno está infectado.", "Combine purificação e dano.", "A colônia se reúne.", "CHEFE: a Matriarca da Praga."],
+  ["Observe o aviso antes dos mergulhos aéreos.", "Voador pode mudar o ritmo da linha.", "Raios atingem casas sinalizadas.", "Mantenha respostas contra ameaças aéreas.", "Ataques cruzam o tabuleiro.", "As linhas deixam de ser seguras.", "A tempestade cresce.", "Proteja os geradores.", "O céu se fecha.", "CHEFE: o Arauto da Tempestade."],
+  ["O gelo altera o posicionamento.", "Pontes congeladas mudam o caminho.", "Blindados resistem aos primeiros impactos.", "Nevascas reduzem a cadência.", "Reorganize suas linhas.", "Cristais ampliam a ameaça.", "A muralha avança.", "A lentidão pode ser fatal.", "O imperador desperta.", "CHEFE: o Imperador Glacial."],
+  ["A última jornada começa.", "Ameaças antigas retornam mais fortes.", "Praga e calor atuam juntos.", "Não desperdice seus recursos.", "Prepare respostas para várias classes.", "Cada linha importa.", "O coração está vulnerável por instantes.", "Defenda o jardim inteiro.", "A última onda se aproxima.", "CHEFE FINAL: o Coração do Murchar."]
 ];
 
 const OBJ_POOL: ObjSpec[] = [
@@ -176,7 +201,7 @@ function buildLevel(n: number): LevelDef {
   };
 }
 
-/** Exatamente 50 fases jogáveis, 5 mundos × 10 fases. */
+/** 100 fases jogáveis, 10 mundos × 10 fases. */
 export const LEVELS: LevelDef[] = Array.from({ length: FINAL_LEVEL }, (_, i) => buildLevel(i + 1));
 
 export const TUTORIAL: LevelDef = {
