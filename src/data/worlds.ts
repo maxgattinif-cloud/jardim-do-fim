@@ -42,11 +42,16 @@ const NAMES = [
   "Copa Mutante",
   "Dunas em Chamas",
   "Ilhas Impossíveis",
+  "Abismo Cristalino",
+  "Pântano da Praga",
+  "Tempestade Eterna",
+  "Reino Congelado",
+  "O Último Jardim",
 ];
 
 /** Gera um tabuleiro justo: nunca mais de 3 casas bloqueadas por linha e sempre deixa as colunas 0–1 livres. */
 export function boardFor(level: number, seed: number): BoardSpec {
-  const L = Math.max(1, Math.min(50, level));
+  const L = Math.max(1, Math.min(100, level));
   const world = worldOf(L);
   const rng = mulberry32((seed ^ (L * 2654435761)) >>> 0);
   const cells: CellSpec[] = [];
@@ -96,8 +101,8 @@ export function boardFor(level: number, seed: number): BoardSpec {
     }
     for (let i = 0; i < 2; i++) put(3 + Math.floor(rng() * 3), Math.floor(rng() * 5), "ice");
     for (let i = 0; i < 2; i++) put(5 + Math.floor(rng() * 3), Math.floor(rng() * 5), "growth");
-  } else {
-    // Dimensão do Caos: portais, pontes, cristais, inversão de rotas
+  } else if (world === 4 || world === 9) {
+    // Dimensões finais: portais, pontes, cristais, inversão de rotas
     for (let r = 0; r < 5; r++) {
       const c = 3 + ((r + variant) % 4);
       put(c, r, "portal");
@@ -111,6 +116,22 @@ export function boardFor(level: number, seed: number): BoardSpec {
     for (let i = 0; i < 3; i++) put(5 + Math.floor(rng() * 3), Math.floor(rng() * 5), "bridge");
     for (let i = 0; i < 3; i++) put(2 + Math.floor(rng() * 4), Math.floor(rng() * 5), "crystal");
     for (let i = 0; i < 2; i++) put(4 + Math.floor(rng() * 4), Math.floor(rng() * 5), "ice");
+  } else if (world === 5) {
+    // Abismo: cristais e sombras, sem bloquear as colunas iniciais.
+    for (let r = 0; r < 5; r++) { put(3 + ((r + variant) % 4), r, "crystal"); put(6 + (r % 2), r, "shadow"); }
+    for (let i = 0; i < 2; i++) put(4 + Math.floor(rng() * 4), Math.floor(rng() * 5), "rock");
+  } else if (world === 6) {
+    // Praga: raízes e água contaminada representadas por terreno vivo e pântano.
+    for (let r = 0; r < 5; r++) { put(3 + (r % 3), r, "water"); put(6 + (r % 2), r, "growth"); }
+    for (let i = 0; i < 2; i++) put(4 + Math.floor(rng() * 4), Math.floor(rng() * 5), "shadow");
+  } else if (world === 7) {
+    // Tempestade: trilhas abertas para manter espaço de manobra.
+    for (let r = 0; r < 5; r++) { put(3 + (r % 3), r, "trail"); put(7, r, "crystal"); }
+    for (let i = 0; i < 2; i++) put(4 + Math.floor(rng() * 4), Math.floor(rng() * 5), "rock");
+  } else if (world === 8) {
+    // Reino congelado: gelo e pontes sem fechar completamente as rotas.
+    for (let r = 0; r < 5; r++) { put(3 + (r % 3), r, "ice"); put(6 + (r % 2), r, "bridge"); }
+    for (let i = 0; i < 2; i++) put(4 + Math.floor(rng() * 4), Math.floor(rng() * 5), "crystal");
   }
 
   // Justiça: no máximo 3 casas 'duras' por linha e pelo menos 4 casas plantáveis
@@ -157,10 +178,15 @@ const POOLS: Record<number, EventKind[]> = {
   2: ["night", "surprise", "fog", "inversion"],
   3: ["sandstorm", "heat", "lightning", "sandstorm"],
   4: ["portalSurge", "inversion", "eclipse", "lightning", "night"],
+  5: ["fog", "lightning", "inversion"],
+  6: ["night", "heat", "fog", "surprise"],
+  7: ["lightning", "rain", "inversion", "surprise"],
+  8: ["night", "fog", "lightning"],
+  9: ["portalSurge", "eclipse", "inversion", "heat", "surprise"],
 };
 
 export function eventsFor(level: number, seed: number): LevelEvent[] {
-  const L = Math.max(1, Math.min(50, level));
+  const L = Math.max(1, Math.min(100, level));
   const world = worldOf(L);
   const rng = mulberry32((seed ^ 0x51ed270b ^ (L * 97)) >>> 0);
   const pool = POOLS[world];
