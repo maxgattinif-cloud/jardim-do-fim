@@ -81,7 +81,7 @@ function cfg(loadout: string[], opts: { levels?: any; role?: any; seed?: number;
 
 console.log("\n[A] 100 fases / 10 mundos");
 ok(LEVELS.length === 100 && FINAL_LEVEL === 100, "exatamente 100 fases cadastradas", `${LEVELS.length}`);
-ok(BIOMES.length === 10, "5 mundos temáticos");
+ok(BIOMES.length === 10, "10 mundos temáticos");
 BIOMES.forEach((b) => ok(LEVELS.filter((l) => l.world === b.id).length === 10, `mundo ${b.id + 1} tem 10 fases`, b.name));
 ok(new Set(BIOMES.map((b) => b.prop)).size >= 8, "cada mundo tem cenário próprio", BIOMES.map((b) => b.prop).join(","));
 ok(new Set(BIOMES.map((b) => b.sky.join())).size === 10, "cada mundo tem paleta própria");
@@ -104,6 +104,7 @@ ok(DEFENDERS.every((d) => d.cost > 0 && d.recharge > 0 && d.hp > 0 && d.power.le
 ok(ENEMIES.every((z) => z.hp > 0 && z.speed > 0 && z.power.length > 5 && z.form && z.colors.length === 3 && z.intro >= 1), "todo inimigo tem vida, velocidade, poder, forma e cor");
 ok(ENEMIES.filter((z) => z.boss).length >= 5, "5+ chefes com etapas", `${ENEMIES.filter((z) => z.boss).length}`);
 ok(ENEMIES.filter((z) => z.boss).every((z) => z.boss!.thresholds.length >= 2 && z.boss!.summons.length > 0), "chefes têm múltiplas etapas e invocações");
+ok(ENEMY_BY_ID["coracao_murchar"].boss!.thresholds.length === 4, "chefe final novo tem quatro etapas");
 ok(new Set(DEFENDERS.flatMap((d) => d.tags)).size >= 10, "tags variadas para sinergias");
 ok(COMBOS.length >= 5, "regras de combinação", `${COMBOS.length}`);
 
