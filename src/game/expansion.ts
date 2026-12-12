@@ -337,12 +337,12 @@ export function expansionDeath(e: GardenEngine, z: Enemy) {
     e.shake = Math.max(e.shake, 1.4);
     for (let i = 0; i < 5; i++) e.addFx({ k: "boom", x: z.x + (i - 2) * 30, y: cellY(z.row) + (i % 2) * 20, ttl: 0.8 + i * 0.1, a: 130 });
     e.snd("win");
-    if (z.type === "devorador_mundos") e.finalWin = true;
+    if (z.type === "devorador_mundos" || z.type === "murchar") e.finalWin = true;
   }
 }
 
 export function expansionFinish(e: GardenEngine, win: boolean) {
-  e.finalWin = win && e.cfg.level === 50;
+  e.finalWin = win && e.cfg.level === 100;
 }
 
 /* --------------------------------- PLANTAS --------------------------------- */
