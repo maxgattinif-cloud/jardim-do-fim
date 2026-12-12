@@ -79,7 +79,7 @@ export function MatchScreen({ handle, sess, onExit, onNext, onLobby }: { handle:
         onEnd: (r) => {
           if (done.current) return;
           done.current = true;
-          if (r.win && r.level === 50) sound.play("finale");
+          if (r.win && r.level === 100) sound.play("finale");
           setRes({ r, s: apply(r) });
         },
       },
@@ -486,8 +486,8 @@ export function MatchScreen({ handle, sess, onExit, onNext, onLobby }: { handle:
               {res.r.win && cfg.level === FINAL_LEVEL && (
                 <div className="anim-rise finale-glow mt-4 rounded-2xl p-4 ring-2 ring-[#ff7ae0]/60">
                   <div className="text-[10px] font-black uppercase tracking-[0.3em] text-[#ff7ae0]">Encerramento · Jardim do Fim 3.0</div>
-                  <div className="font-display mt-1 text-3xl leading-tight">Os cinco mundos respiram de novo</div>
-                  <p className="mt-1 text-xs text-white/70">O Devorador foi desfeito em {res.s.parts.length} etapas de recompensa. Você concluiu as 50 fases.</p>
+                  <div className="font-display mt-1 text-3xl leading-tight">Os dez mundos respiram de novo</div>
+                  <p className="mt-1 text-xs text-white/70">O Devorador foi desfeito em {res.s.parts.length} etapas de recompensa. Você concluiu as 100 fases.</p>
                   <div className="mt-2 flex flex-wrap justify-center gap-2">
                     <span className="rounded-full bg-[#ffcf4a]/15 px-3 py-1 text-xs font-black text-amber-200">✨ {WORLD_AURAS[4] ? "Halo do Devorador" : "Aura exclusiva"}</span>
                     <span className="rounded-full bg-[#2ee6c5]/15 px-3 py-1 text-xs font-black text-[#9ff5e4]">👑 Conquista lendária</span>
