@@ -28,7 +28,7 @@ export function CampaignScreen({ onBack, onSolo }: { onBack: () => void; onSolo:
                 <span className="text-right text-[11px] text-white/50">
                   Fases {b.levels[0]}–{b.levels[1]}<br />
                   👑 {b.boss}
-                  {unlockedLevel >= b.levels[1] && <span className="ml-1 font-black text-amber-300">· mundo completo ✓</span>}
+                  {unlockedLevel > b.levels[1] && <span className="ml-1 font-black text-amber-300">· mundo completo ✓</span>}
                 </span>
               </div>
               <p className="text-xs text-white/55">{b.blurb}</p>
