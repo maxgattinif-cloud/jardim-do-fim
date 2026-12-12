@@ -97,7 +97,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "chefe2", name: "Rei Afundado", desc: "Conclua o Pântano das Sombras (fase 20).", icon: "❋", reward: 200, check: (s) => s.completed >= 20 },
   { id: "chefe3", name: "Raízes Cortadas", desc: "Conclua a Floresta Mutante (fase 30).", icon: "▲", reward: 300, check: (s) => s.completed >= 30 },
   { id: "chefe4", name: "Cinzas Vencidas", desc: "Conclua o Deserto das Cinzas (fase 40).", icon: "▲", reward: 400, check: (s) => s.completed >= 40 },
-  { id: "rei", name: "Fim do Devorador", desc: "Conclua a fase 50 e assista ao encerramento.", icon: "★", reward: 1000, check: (s) => s.completed >= 50 },
+  { id: "rei", name: "Coração Restaurado", desc: "Conclua a fase 100 e assista ao encerramento.", icon: "★", reward: 1000, check: (s) => s.completed >= 100 },
   { id: "caca_asas", name: "Caçador de Asas", desc: "Derrote 30 voadores no total.", icon: "➶", reward: 120, unlocks: "orquidea", check: (s) => s.stats.airKills >= 30 },
   { id: "matador", name: "Colheita Sombria", desc: "Derrote 500 inimigos no total.", icon: "✕", reward: 150, check: (s) => s.stats.kills >= 500 },
   { id: "tres_estrelas", name: "Perfeccionista", desc: "Consiga 3 estrelas em uma fase.", icon: "★", reward: 100, check: (s) => Object.values(s.stars).some((v) => v >= 3) },
