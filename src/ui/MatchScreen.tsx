@@ -289,7 +289,7 @@ export function MatchScreen({ handle, sess, onExit, onNext, onLobby }: { handle:
         {hud?.event && <span className={`shrink-0 rounded-full px-2 py-0.5 ${hud.event.warn ? "animate-pulse" : ""}`} style={{ background: hud.event.color + "26", color: hud.event.color }}>{hud.event.icon} {hud.event.label}{hud.event.warn ? " (em breve)" : ""}</span>}
         {hud && hud.combos.length > 0 && <span className="shrink-0 rounded-full bg-[#ffcf4a]/15 px-2 py-0.5 text-amber-200">✦ {hud.combos.slice(0, 2).join(" · ")}</span>}
         {hud && hud.bossHp != null && <span className="shrink-0 rounded-full bg-red-500/15 px-2 py-0.5 text-red-200">★ Etapa {hud.bossPhase + 1}</span>}
-        <span className="shrink-0 text-white/35">Fase {cfg.level}/50</span>
+        <span className="shrink-0 text-white/35">Fase {cfg.level}/100</span>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col">
