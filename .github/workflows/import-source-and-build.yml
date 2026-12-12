@@ -2,7 +2,7 @@ name: Importar e compilar Jardim do Fim
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/campanha-100-fases]
   workflow_dispatch:
 
 permissions:
