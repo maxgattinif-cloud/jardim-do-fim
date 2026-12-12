@@ -134,11 +134,11 @@ const EMPHASIS: EnemyId[][] = [
   ["ninja", "sombras", "mutante", "raizes"],
   ["areias", "vulcanico", "blindado_elite", "radioativo"],
   ["portais_senhor", "mutante", "general", "colossal"],
-  ["fantasma", "magico", "escudeiro_aura", "magnetico"],
-  ["venenoso", "parasita", "invocador", "radioativo"],
-  ["tempestade", "mariposa", "arqueiro", "cavaleiro_ossos"],
-  ["congelante", "congelado", "fantasma", "blindado_elite"],
-  ["devorador", "mutante", "colossal", "general"],
+  ["zumbi_prismatico", "fantasma", "magnetico", "escudeiro_aura"],
+  ["portador_praga", "venenoso", "parasita", "invocador"],
+  ["espectro_tempestade", "tempestade", "mariposa", "arqueiro"],
+  ["tita_gelo_negro", "congelado", "congelante", "fantasma"],
+  ["escavador_abissal", "devorador", "mutante", "colossal"],
 ];
 
 const BOSSES: EnemyId[] = ["guardiao_apodrecido", "rei_lodo", "tita_raizes", "colosso_cinzas", "devorador_mundos", "titan", "rei_lodo", "rainha", "titan", "murchar"];
@@ -167,11 +167,11 @@ const NEW_ENEMY: Record<number, EnemyId> = {
   1: "cinzento", 2: "escudeiro", 3: "estilhaco", 4: "mariposa", 6: "sapo", 7: "gafanhoto", 8: "xama", 9: "colosso",
   11: "aquatico", 13: "profundezas", 15: "verme", 17: "bulbo", 21: "ninja", 23: "sombras", 25: "raizes", 27: "mutante",
   31: "areias", 33: "vulcanico", 35: "radioativo", 37: "blindado_elite", 41: "portais_senhor", 43: "general", 45: "colossal", 47: "devorador",
-  51: "fantasma", 53: "magnetico", 55: "escudeiro_aura", 57: "congelante", 59: "magico",
-  61: "venenoso", 63: "parasita", 65: "invocador", 67: "radioativo", 69: "devorador",
-  71: "tempestade", 73: "mariposa", 75: "arqueiro", 77: "cavaleiro_ossos", 79: "rainha",
-  81: "congelado", 83: "congelante", 85: "blindado_elite", 87: "fantasma", 89: "titan",
-  91: "general", 93: "mutante", 95: "colossal", 97: "devorador", 99: "murchar",
+  51: "zumbi_prismatico", 53: "fantasma", 55: "magnetico", 57: "escudeiro_aura", 59: "magico",
+  61: "escavador_abissal", 63: "portador_praga", 65: "venenoso", 67: "parasita", 69: "invocador",
+  71: "espectro_tempestade", 73: "tempestade", 75: "mariposa", 77: "arqueiro", 79: "rainha",
+  81: "tita_gelo_negro", 83: "congelado", 85: "congelante", 87: "blindado_elite", 89: "titan",
+  91: "escavador_abissal", 93: "general", 95: "mutante", 97: "colossal", 99: "tita_gelo_negro",
 };
 
 function buildLevel(n: number): LevelDef {
