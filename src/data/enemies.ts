@@ -94,6 +94,12 @@ const NEW: Row[] = [
   ["venenoso", "Zumbi Venenoso", "especial", 4, 330, 0, 14, 22, 14, 1, false, "Nuvem tóxica fere plantas próximas.", ["poisonAura"], "fungal", ["#5a8a3a", "#1c3010", "#a3ff5a"]],
   ["congelado", "Zumbi Congelado", "resistente", 3, 400, 100, 10, 26, 20, 1.05, false, "Imune a gelo e a lentidão.", ["slowImmune", "armored"], "armored", ["#7fa8c0", "#244050", "#d8f6ff"]],
   ["cavaleiro_ossos", "Cavaleiro de Ossos", "elite", 6, 640, 240, 18, 38, 39, 1.2, false, "Carga rápida que rompe a primeira linha.", ["dash", "armored", "demolish"], "armored", ["#cfc8b0", "#3a3428", "#ff9a52"]],
+  // ── Novas ameaças dos mundos 6 a 10 ─────────────────────────────────
+  ["zumbi_prismatico", "Zumbi Prismático", "elite", 6, 620, 360, 10, 32, 52, 1.2, false, "Escudo de cristal reforça aliados próximos; exige dano concentrado.", ["armored", "shieldAura"], "armored", ["#5c9ab0", "#18364a", "#79e3ff"]],
+  ["escavador_abissal", "Escavador Abissal", "especial", 5, 460, 80, 18, 30, 62, 1.1, false, "Escava sob o terreno e reaparece atrás das defesas.", ["burrow", "rear"], "beast", ["#55706a", "#1a302c", "#8de0c4"]],
+  ["portador_praga", "Portador da Praga", "suporte", 6, 520, 0, 11, 24, 72, 1.15, false, "Contamina defensores próximos e enfraquece a linha.", ["poisonAura", "weakenAura"], "fungal", ["#7a9a3a", "#263010", "#b9df65"]],
+  ["espectro_tempestade", "Espectro da Tempestade", "voador", 6, 480, 0, 23, 28, 82, 1.15, true, "Voa sobre barreiras e muda o ritmo das linhas.", ["flyby", "dash"], "spectral", ["#5b79aa", "#1c2c50", "#8dcaff"]],
+  ["tita_gelo_negro", "Titã do Gelo Negro", "elite", 9, 1250, 520, 7, 58, 92, 1.35, false, "Armadura glacial e aura fria reduzem a cadência das defesas.", ["armored", "freezeAura", "slowImmune"], "colossal", ["#527c98", "#182d40", "#c3f1ff"]],
   // ── Chefes dos cinco mundos ────────────────────────────────────────
   ["guardiao_apodrecido", "Guardião Apodrecido", "chefe", 0, 4200, 300, 6, 70, 10, 1.4, false, "CHEFE DO VALE · Raízes que bloqueiam casas e esporos que curam aliados.", ["boss", "summon", "root"], "boss", ["#5a6a3a", "#1c2410", "#a3ff5a"], { thresholds: [0.7, 0.4, 0.18], summons: ["jardineiro", "estilhaco"], aura: "#7be05a", enrageAt: 0.4 }],
   ["rei_lodo", "Rei do Lodo", "chefe", 0, 5600, 400, 7, 75, 20, 1.5, false, "CHEFE DO PÂNTANO · Inunda casas e invoca anfíbios em três etapas.", ["boss", "summon", "amphibious"], "boss", ["#3a6a58", "#102820", "#4fd8b0"], { thresholds: [0.7, 0.4, 0.2], summons: ["aquatico", "profundezas"], aura: "#4fd8b0", enrageAt: 0.4 }],
