@@ -141,7 +141,7 @@ const EMPHASIS: EnemyId[][] = [
   ["escavador_abissal", "devorador", "mutante", "colossal"],
 ];
 
-const BOSSES: EnemyId[] = ["guardiao_apodrecido", "rei_lodo", "tita_raizes", "colosso_cinzas", "devorador_mundos", "titan", "rei_lodo", "rainha", "titan", "murchar"];
+const BOSSES: EnemyId[] = ["guardiao_apodrecido", "rei_lodo", "tita_raizes", "colosso_cinzas", "devorador_mundos", "arconte_prismatico", "matriarca_praga", "arauto_tempestade", "imperador_glacial", "coracao_murchar"];
 
 const INTROS: string[][] = [
   ["Plante Geradoras e proteja o santuário.", "Combine ataque e defesa na mesma linha.", "Trilhas aceleram quem passa por elas.", "Aproveite a chuva para montar a economia.", "Pedras bloqueiam tiros: reposicione.", "Use classes diferentes para as sinergias.", "Espinhos e muralhas compram tempo.", "Inimigos rápidos chegam por várias linhas.", "Prepare tudo: o chefe vem a seguir.", "CHEFE: o Guardião Apodrecido desperta."],
