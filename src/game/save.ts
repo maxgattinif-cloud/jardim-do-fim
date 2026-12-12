@@ -94,7 +94,7 @@ export function normalize(raw: unknown): Save {
     profileReady: typeof r.profileReady === "boolean" ? r.profileReady : (typeof r.name === "string" && r.name !== "Guardião"),
     loadout: Array.isArray(r.loadout) ? r.loadout.filter((id): id is DefId => typeof id === "string" && !!DEF_BY_ID[id as DefId]).slice(0, 8) : d.loadout,
     coins: Math.floor(num(r.coins, d.coins)),
-    completed: Math.floor(num(r.completed, 0, 0, 50)),
+    completed: Math.floor(num(r.completed, 0, 0, 100)),
     stars: r.stars && typeof r.stars === "object" ? r.stars : {},
     best: r.best && typeof r.best === "object" ? r.best : {},
     defLevels: r.defLevels && typeof r.defLevels === "object" ? r.defLevels : {},
@@ -158,7 +158,7 @@ export function loadSave(): Save {
     // migração dos dados salvos pelas versões anteriores
     const d = defaultSave();
     const oldLevel = Number(readStored(OLD_PROGRESS));
-    if (oldLevel >= 2) d.completed = Math.min(50, oldLevel - 1);
+    if (oldLevel >= 2) d.completed = Math.min(100, oldLevel - 1);
     const oldSave = readStored(OLD_SAVE);
     if (oldSave) {
       const o = JSON.parse(oldSave) as { coins?: number; name?: string };
