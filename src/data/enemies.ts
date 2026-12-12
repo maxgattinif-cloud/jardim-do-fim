@@ -139,4 +139,4 @@ export const ENEMY_BY_ID = Object.fromEntries(ENEMIES.map((e) => [e.id, e])) as 
 export const ENEMY_IDS = ENEMIES.map((e) => e.id);
 export const REGULAR_ENEMIES = ENEMIES.filter((e) => e.kind !== "chefe");
 export const ENEMY_COUNT = ENEMIES.length;
-export const WORLD_BOSSES = ["guardiao_apodrecido", "rei_lodo", "tita_raizes", "colosso_cinzas", "devorador_mundos"];
+export const WORLD_BOSSES = ["guardiao_apodrecido", "rei_lodo", "tita_raizes", "colosso_cinzas", "devorador_mundos", "arconte_prismatico", "matriarca_praga", "arauto_tempestade", "imperador_glacial", "coracao_murchar"];
