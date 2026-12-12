@@ -100,6 +100,12 @@ const NEW: Row[] = [
   ["portador_praga", "Portador da Praga", "suporte", 6, 520, 0, 11, 24, 72, 1.15, false, "Contamina defensores próximos e enfraquece a linha.", ["poisonAura", "weakenAura"], "fungal", ["#7a9a3a", "#263010", "#b9df65"]],
   ["espectro_tempestade", "Espectro da Tempestade", "voador", 6, 480, 0, 23, 28, 82, 1.15, true, "Voa sobre barreiras e muda o ritmo das linhas.", ["flyby", "dash"], "spectral", ["#5b79aa", "#1c2c50", "#8dcaff"]],
   ["tita_gelo_negro", "Titã do Gelo Negro", "elite", 9, 1250, 520, 7, 58, 92, 1.35, false, "Armadura glacial e aura fria reduzem a cadência das defesas.", ["armored", "freezeAura", "slowImmune"], "colossal", ["#527c98", "#182d40", "#c3f1ff"]],
+  // ── Chefes dos mundos 6 a 10 ────────────────────────────────────────
+  ["arconte_prismatico", "Arconte Prismático", "chefe", 0, 10500, 900, 5, 92, 60, 1.65, false, "CHEFE DO ABISMO · Escudos prismáticos e reflexos protegem suas hordas.", ["boss", "armored", "shieldAura", "summon"], "boss", ["#4a9bb8", "#102c48", "#79e3ff"]],
+  ["matriarca_praga", "Matriarca da Praga", "chefe", 0, 12500, 300, 6, 98, 70, 1.7, false, "CHEFE DA PRAGA · Contamina o campo e invoca parasitas.", ["boss", "poisonAura", "summon", "weakenAura"], "boss", ["#78963a", "#202d10", "#b9df65"]],
+  ["arauto_tempestade", "Arauto da Tempestade", "chefe", 0, 11500, 200, 8, 105, 80, 1.7, true, "CHEFE DA TEMPESTADE · Sobrevoa as defesas e convoca espectros.", ["boss", "flyby", "summon", "dash"], "boss", ["#5279b0", "#172748", "#8dcaff"]],
+  ["imperador_glacial", "Imperador Glacial", "chefe", 0, 14500, 1400, 4, 110, 90, 1.8, false, "CHEFE GLACIAL · Armadura de gelo e pulsos que congelam as linhas.", ["boss", "armored", "freezeAura", "slowImmune", "summon"], "boss", ["#80b5cf", "#1d3c54", "#c3f1ff"]],
+  ["coracao_murchar", "O Coração do Murchar", "chefe", 0, 18000, 800, 5, 125, 100, 1.9, false, "CHEFE FINAL · Combina praga, gelo, portais e hordas em quatro etapas.", ["boss", "armored", "poisonAura", "summon", "shieldAura"], "boss", ["#7b315f", "#210b2a", "#ff83b8"]],
   // ── Chefes dos cinco mundos ────────────────────────────────────────
   ["guardiao_apodrecido", "Guardião Apodrecido", "chefe", 0, 4200, 300, 6, 70, 10, 1.4, false, "CHEFE DO VALE · Raízes que bloqueiam casas e esporos que curam aliados.", ["boss", "summon", "root"], "boss", ["#5a6a3a", "#1c2410", "#a3ff5a"], { thresholds: [0.7, 0.4, 0.18], summons: ["jardineiro", "estilhaco"], aura: "#7be05a", enrageAt: 0.4 }],
   ["rei_lodo", "Rei do Lodo", "chefe", 0, 5600, 400, 7, 75, 20, 1.5, false, "CHEFE DO PÂNTANO · Inunda casas e invoca anfíbios em três etapas.", ["boss", "summon", "amphibious"], "boss", ["#3a6a58", "#102820", "#4fd8b0"], { thresholds: [0.7, 0.4, 0.2], summons: ["aquatico", "profundezas"], aura: "#4fd8b0", enrageAt: 0.4 }],
@@ -120,6 +126,11 @@ const BOSS_SPECS: Record<string, BossSpec> = {
   tita_raizes: { thresholds: [0.72, 0.45, 0.2], summons: ["raizes", "ninja"], aura: "#b98bff", enrageAt: 0.45 },
   colosso_cinzas: { thresholds: [0.75, 0.5, 0.25], summons: ["areias", "blindado_elite"], aura: "#ffb347", enrageAt: 0.5 },
   devorador_mundos: { thresholds: [0.8, 0.6, 0.4, 0.2], summons: ["jardineiro", "estilhaco"], aura: "#ff7ae0", enrageAt: 0.4 },
+  arconte_prismatico: { thresholds: [0.72, 0.45, 0.2], summons: ["zumbi_prismatico", "escudeiro_aura"], aura: "#79e3ff", enrageAt: 0.35 },
+  matriarca_praga: { thresholds: [0.72, 0.45, 0.2], summons: ["portador_praga", "parasita"], aura: "#b9df65", enrageAt: 0.35 },
+  arauto_tempestade: { thresholds: [0.72, 0.45, 0.2], summons: ["espectro_tempestade", "tempestade"], aura: "#8dcaff", enrageAt: 0.35 },
+  imperador_glacial: { thresholds: [0.75, 0.5, 0.25], summons: ["tita_gelo_negro", "congelado"], aura: "#c3f1ff", enrageAt: 0.4 },
+  coracao_murchar: { thresholds: [0.8, 0.6, 0.4, 0.2], summons: ["portador_praga", "tita_gelo_negro", "colossal"], aura: "#ff83b8", enrageAt: 0.4 },
 };
 EXPANSION.forEach((e) => { if (BOSS_SPECS[e.id]) e.boss = BOSS_SPECS[e.id]; });
 
