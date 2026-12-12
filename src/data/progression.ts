@@ -34,7 +34,7 @@ export interface DailyCfg {
 }
 export function dailyConfig(key = todayKey()): DailyCfg {
   const seed = hashStr("jdf" + key);
-  const level = 7 + (seed % 44);
+  const level = 7 + (seed % 94);
   const mods = pickFrom(Object.keys(MOD_INFO) as Mod[], seed, 2);
   const emphasis = pickFrom(ENEMIES.filter((e) => e.kind !== "chefe" && e.intro <= level).map((e) => e.id), seed >>> 3, 1);
   return { key, level, mods, emphasis, seed, title: `${MOD_INFO[mods[0]].label} + ${MOD_INFO[mods[1]].label}` };
@@ -97,7 +97,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "chefe2", name: "Rei Afundado", desc: "Conclua o Pântano das Sombras (fase 20).", icon: "❋", reward: 200, check: (s) => s.completed >= 20 },
   { id: "chefe3", name: "Raízes Cortadas", desc: "Conclua a Floresta Mutante (fase 30).", icon: "▲", reward: 300, check: (s) => s.completed >= 30 },
   { id: "chefe4", name: "Cinzas Vencidas", desc: "Conclua o Deserto das Cinzas (fase 40).", icon: "▲", reward: 400, check: (s) => s.completed >= 40 },
-  { id: "rei", name: "Fim do Devorador", desc: "Conclua a fase 50 e assista ao encerramento.", icon: "★", reward: 1000, check: (s) => s.completed >= 50 },
+  { id: "rei", name: "Coração Restaurado", desc: "Conclua a fase 100 e assista ao encerramento.", icon: "★", reward: 1000, check: (s) => s.completed >= 100 },
   { id: "caca_asas", name: "Caçador de Asas", desc: "Derrote 30 voadores no total.", icon: "➶", reward: 120, unlocks: "orquidea", check: (s) => s.stats.airKills >= 30 },
   { id: "matador", name: "Colheita Sombria", desc: "Derrote 500 inimigos no total.", icon: "✕", reward: 150, check: (s) => s.stats.kills >= 500 },
   { id: "tres_estrelas", name: "Perfeccionista", desc: "Consiga 3 estrelas em uma fase.", icon: "★", reward: 100, check: (s) => Object.values(s.stars).some((v) => v >= 3) },
@@ -124,7 +124,7 @@ export interface ResultSummary {
 export function applyResult(prev: Save, r: MatchResult): { save: Save; summary: ResultSummary } {
   const s: Save = JSON.parse(JSON.stringify(prev));
   const L = r.level;
-  const worldIdx = L > 0 ? Math.min(4, Math.floor((L - 1) / 10)) : -1;
+  const worldIdx = L > 0 ? Math.min(9, Math.floor((L - 1) / 10)) : -1;
   const before = availableDefs(prev.completed, Object.keys(prev.achievements));
   const parts: { label: string; value: number }[] = [];
   const mul = r.rewardMul || 1;
@@ -150,11 +150,11 @@ export function applyResult(prev: Save, r: MatchResult): { save: Save; summary: 
     if (r.mode === "campaign" && L > 0) {
       if (L > s.completed) {
         firstClear = true;
-        s.completed = Math.min(50, L);
+        s.completed = Math.min(100, L);
         parts.push({ label: "Primeira vez", value: 40 });
         if (L % 10 === 0 && worldIdx >= 0) {
-          const aura = WORLD_AURAS[worldIdx];
-          const bonus = 150 + worldIdx * 100 + (L === 50 ? 800 : 0);
+          const aura = WORLD_AURAS[worldIdx % WORLD_AURAS.length];
+          const bonus = 150 + worldIdx * 100 + (L === 100 ? 1200 : 0);
           parts.push({ label: `Mundo ${worldIdx + 1} completo`, value: bonus });
           if (!s.cosmetics.owned.includes(aura)) {
             s.cosmetics.owned.push(aura);

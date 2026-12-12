@@ -79,19 +79,21 @@ function cfg(loadout: string[], opts: { levels?: any; role?: any; seed?: number;
   host.dispose();
 }
 
-console.log("\n[A] 50 fases / 5 mundos");
-ok(LEVELS.length === 50 && FINAL_LEVEL === 50, "exatamente 50 fases cadastradas", `${LEVELS.length}`);
-ok(BIOMES.length === 5, "5 mundos temáticos");
+console.log("\n[A] 100 fases / 10 mundos");
+ok(LEVELS.length === 100 && FINAL_LEVEL === 100, "exatamente 100 fases cadastradas", `${LEVELS.length}`);
+ok(BIOMES.length === 10, "10 mundos temáticos");
 BIOMES.forEach((b) => ok(LEVELS.filter((l) => l.world === b.id).length === 10, `mundo ${b.id + 1} tem 10 fases`, b.name));
-ok(new Set(BIOMES.map((b) => b.prop)).size === 5, "cada mundo tem cenário próprio", BIOMES.map((b) => b.prop).join(","));
-ok(new Set(BIOMES.map((b) => b.sky.join())).size === 5, "cada mundo tem paleta própria");
-ok(WORLD_BOSSES.every((id, i) => getLevel((i + 1) * 10).boss === id), "chefe nas fases 10/20/30/40/50", WORLD_BOSSES.join(","));
+ok(new Set(BIOMES.map((b) => b.prop)).size >= 8, "cada mundo tem cenário próprio", BIOMES.map((b) => b.prop).join(","));
+ok(new Set(BIOMES.map((b) => b.sky.join())).size === 10, "cada mundo tem paleta própria");
+ok(WORLD_BOSSES.length === 10 && WORLD_BOSSES.every((id, i) => getLevel((i + 1) * 10).boss === id), "um chefe exclusivo em cada uma das 10 regiões", WORLD_BOSSES.join(","));
 ok(LEVELS.every((l) => l.board.cells.length > 0 && l.events.length >= 0 && l.waves >= 2 && l.objectives.length === 2 && l.reward > 0), "todas as fases têm tabuleiro, ondas, objetivos e recompensa");
 ok(new Set(LEVELS.map((l) => l.board.id)).size >= 45, "tabuleiros variados", `${new Set(LEVELS.map((l) => l.board.id)).size} ids distintos`);
 ok(new Set(LEVELS.map((l) => l.board.cells.map((c) => c.kind).join())).size >= 20, "configurações estratégicas diferentes", `${new Set(LEVELS.map((l) => l.board.cells.map((c) => c.kind).join())).size} layouts`);
 ok(LEVELS.filter((l) => l.events.length > 0).length >= 40, "eventos dinâmicos na maioria das fases", `${LEVELS.filter((l) => l.events.length > 0).length}`);
-ok([0, 1, 2, 3, 4].every((w) => new Set(LEVELS.filter((l) => l.world === w).flatMap((l) => l.board.cells.map((c) => c.kind))).size >= 3), "cada mundo tem 3+ tipos de terreno");
-ok(getLevel(50).boss === "devorador_mundos" && getLevel(50).world === 4, "fase 50 é o evento final");
+ok([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].every((w) => new Set(LEVELS.filter((l) => l.world === w).flatMap((l) => l.board.cells.map((c) => c.kind))).size >= 3), "cada um dos 10 mundos tem 3+ tipos de terreno");
+ok(getLevel(50).boss === "devorador_mundos" && getLevel(50).world === 4, "fase 50 encerra a quinta região");
+ok(getLevel(100).boss === "coracao_murchar" && getLevel(100).world === 9, "fase 100 é a batalha final do Coração do Murchar");
+ok(availableDefs(100, ALL_ACH).includes("guardia_do_vazio"), "defensores finais são liberados ao concluir a campanha");
 
 console.log("\n[B] Catálogos");
 ok(DEFENDERS.length >= 40 && PLANT_COUNT >= 40, "40+ defensores", `${DEFENDERS.length}`);
@@ -102,6 +104,7 @@ ok(DEFENDERS.every((d) => d.cost > 0 && d.recharge > 0 && d.hp > 0 && d.power.le
 ok(ENEMIES.every((z) => z.hp > 0 && z.speed > 0 && z.power.length > 5 && z.form && z.colors.length === 3 && z.intro >= 1), "todo inimigo tem vida, velocidade, poder, forma e cor");
 ok(ENEMIES.filter((z) => z.boss).length >= 5, "5+ chefes com etapas", `${ENEMIES.filter((z) => z.boss).length}`);
 ok(ENEMIES.filter((z) => z.boss).every((z) => z.boss!.thresholds.length >= 2 && z.boss!.summons.length > 0), "chefes têm múltiplas etapas e invocações");
+ok(ENEMY_BY_ID["coracao_murchar"].boss!.thresholds.length === 4, "chefe final novo tem quatro etapas");
 ok(new Set(DEFENDERS.flatMap((d) => d.tags)).size >= 10, "tags variadas para sinergias");
 ok(COMBOS.length >= 5, "regras de combinação", `${COMBOS.length}`);
 

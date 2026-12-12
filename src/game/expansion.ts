@@ -130,7 +130,7 @@ export function buildQueue(e: GardenEngine): boolean {
   if (e.level.boss) {
     const t = e.waveStarts[waves - 1] + 4;
     q.push({ t, type: e.level.boss, row: rows.includes(2) ? 2 : rows[0] });
-    if (e.level.boss === "devorador_mundos") {
+    if (e.level.boss === "devorador_mundos" || e.level.boss === "coracao_murchar") {
       // Guardas do chefe final: exigem coordenação (linhas diferentes)
       q.push({ t: t + 2, type: "general", row: 0 }, { t: t + 2, type: "portais_senhor", row: 4 }, { t: t + 12, type: "colossal", row: 2 });
     }
@@ -337,12 +337,12 @@ export function expansionDeath(e: GardenEngine, z: Enemy) {
     e.shake = Math.max(e.shake, 1.4);
     for (let i = 0; i < 5; i++) e.addFx({ k: "boom", x: z.x + (i - 2) * 30, y: cellY(z.row) + (i % 2) * 20, ttl: 0.8 + i * 0.1, a: 130 });
     e.snd("win");
-    if (z.type === "devorador_mundos") e.finalWin = true;
+    if (z.type === "devorador_mundos" || z.type === "murchar" || z.type === "coracao_murchar") e.finalWin = true;
   }
 }
 
 export function expansionFinish(e: GardenEngine, win: boolean) {
-  e.finalWin = win && e.cfg.level === 50;
+  e.finalWin = win && e.cfg.level === 100;
 }
 
 /* --------------------------------- PLANTAS --------------------------------- */

@@ -113,6 +113,17 @@ const EXPANSION: Row[] = [
   ["trevo_relampago", "Trevo Relâmpago", "especial", "epico", 225, 12, 110, 24, 2, 5, true, "chain", "Relâmpagos em cadeia com alcance ampliado.", "#ffe27a", 45, "flower", ["electric", "attacker"]],
   ["flor_cosmica", "Flor Cósmica", "especial", "lendario", 350, 26, 100, 90, 16, 9, true, "cosmic", "Pulso cósmico que fere todos os inimigos do tabuleiro.", "#ff7ae0", 46, "sun", ["cosmic", "attacker"]],
   ["guardia_suprema", "Guardiã Suprema", "especial", "lendario", 400, 30, 350, 0, 0, 9, true, "supreme", "Reduz 25% de todo dano sofrido; uma vez por partida restaura as Runas de Guarda.", "#ffe27a", 48, "tree", ["protective", "support"]],
+  // ── Defensores dos mundos 6 a 10 ────────────────────────────────────
+  ["orquidea_prismatica", "Orquídea Prismática", "longo", "lendario", 300, 18, 130, 48, 2.2, 9, true, "shards", "Fragmentos atravessam grupos e ajudam a quebrar formações blindadas.", "#79e3ff", 52, "crystal", ["cosmic", "attacker"]],
+  ["raiz_sismica", "Raiz Sísmica", "especial", "epico", 175, 15, 260, 36, 8, 4, false, "stun", "Pulso no solo atordoa inimigos próximos e interrompe avanços.", "#b98bff", 56, "root", ["support", "protective"]],
+  ["lirio_purificador", "Lírio Purificador", "protecao", "epico", 150, 13, 180, 0, 7, 3, false, "heal", "Recupera a vida de defensores próximos e sustenta linhas sob pressão.", "#b9f2d0", 62, "flower", ["support", "protective"]],
+  ["trevo_magnetico", "Trevo Magnético", "especial", "epico", 175, 13, 130, 0, 5, 9, true, "magnet", "Desarma armaduras e enfraquece inimigos metálicos na linha.", "#9fe6ff", 66, "orb", ["electric", "support"]],
+  ["flor_do_veu", "Flor do Véu", "especial", "epico", 200, 15, 110, 24, 1.8, 7, true, "illusion", "Cria uma cópia temporária para confundir e pressionar grupos.", "#c8d8e8", 70, "flower", ["cosmic", "attacker"]],
+  ["cacto_tempestade", "Cacto Tempestade", "longo", "lendario", 275, 16, 150, 42, 2.4, 9, true, "chain", "Descargas em cadeia alcançam alvos terrestres e voadores.", "#8dcaff", 74, "cactus", ["electric", "attacker"]],
+  ["cogumelo_antidoto", "Cogumelo Antídoto", "protecao", "epico", 150, 12, 200, 0, 6, 3, false, "heal", "Recupera defensores próximos para conter linhas sob contaminação.", "#b9df65", 78, "mushroom", ["support", "protective"]],
+  ["arvore_glacial", "Árvore Glacial", "especial", "lendario", 300, 24, 300, 0, 14, 5, true, "absoluteFreeze", "Congela ameaças em duas linhas por uma janela de emergência.", "#c3f1ff", 84, "tree", ["ice", "support"]],
+  ["rosa_temporal_eterna", "Rosa Temporal Eterna", "especial", "lendario", 275, 20, 140, 0, 8, 5, true, "timeSlow", "Desacelera grupos e cria tempo para reorganizar a defesa.", "#ff83b8", 90, "flower", ["cosmic", "support"]],
+  ["guardia_do_vazio", "Guardiã do Vazio", "especial", "lendario", 450, 32, 420, 0, 0, 9, true, "supreme", "Defesa suprema para a batalha final: reduz dano e restaura Runas de Guarda.", "#ff7ae0", 96, "orb", ["cosmic", "protective", "support"]],
 ];
 
 const NEW: DefDef[] = EXPANSION.map((r) => ({
@@ -168,6 +179,8 @@ export const AI_PRIORITY: DefId[] = [
   "raiz_gigante", "planta_espinhosa", "cogumelo_protetor", "guardia_natureza", "flor_hipnotica", "cogumelo_fantasma",
   "rosa_temporal", "planta_magnetica", "semente_caotica", "planta_teletransportadora", "flor_vampirica",
   "orquidea_ilusoria", "planta_congelante", "trevo_relampago",
+  "orquidea_prismatica", "raiz_sismica", "lirio_purificador", "trevo_magnetico", "flor_do_veu",
+  "cacto_tempestade", "cogumelo_antidoto", "arvore_glacial", "rosa_temporal_eterna", "guardia_do_vazio",
 ];
 
 export function isAquatic(id: DefId) { return !!DEF_BY_ID[id]?.tags.includes("aquatic") || id === "raiz_cristalina"; }

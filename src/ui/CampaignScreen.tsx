@@ -9,14 +9,14 @@ const ZERO = { kills: 0, airKills: 0, seivaCollected: 0, sunClicks: 0, planted: 
 
 export function CampaignScreen({ onBack, onSolo }: { onBack: () => void; onSolo: (n: number) => void }) {
   const { save, unlockedLevel } = useSave();
-  const [sel, setSel] = useState(Math.min(50, unlockedLevel));
+  const [sel, setSel] = useState(Math.min(100, unlockedLevel));
   const L: LevelDef = LEVELS[sel - 1];
   const biome = BIOMES[L.biome];
   const enemy = L.newEnemy ?? L.boss;
   const e = enemy ? ENEMY_BY_ID[enemy] : null;
 
   return (
-    <Screen title="Campanha" subtitle="50 fases · 5 mundos · um chefe a cada 10 fases" onBack={onBack} wide>
+    <Screen title="Campanha" subtitle="100 fases · 10 mundos · um chefe a cada 10 fases" onBack={onBack} wide>
       <div className="mt-3 grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className="space-y-4">
           {BIOMES.map((b) => (
@@ -28,7 +28,7 @@ export function CampaignScreen({ onBack, onSolo }: { onBack: () => void; onSolo:
                 <span className="text-right text-[11px] text-white/50">
                   Fases {b.levels[0]}–{b.levels[1]}<br />
                   👑 {b.boss}
-                  {unlockedLevel >= b.levels[1] && <span className="ml-1 font-black text-amber-300">· mundo completo ✓</span>}
+                  {unlockedLevel > b.levels[1] && <span className="ml-1 font-black text-amber-300">· mundo completo ✓</span>}
                 </span>
               </div>
               <p className="text-xs text-white/55">{b.blurb}</p>

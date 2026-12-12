@@ -1,4 +1,4 @@
-// Simulação de equilíbrio: 20 fases × (1, 3, 6 participantes) com aliados IA.
+// Simulação de equilíbrio: 100 fases × (1, 3, 6 participantes) com aliados IA.
 import { levelMult, playerMult } from "../src/data/rules";
 import { LEVELS } from "../src/data/levels";
 import { makeCfg, simulate } from "./helpers";

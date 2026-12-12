@@ -50,7 +50,7 @@ export function SaveProvider({ children }: { children: ReactNode }) {
     () => ({
       save,
       avail: availableDefs(save.completed, Object.keys(save.achievements)),
-      unlockedLevel: Math.min(50, save.completed + 1),
+      unlockedLevel: Math.min(100, save.completed + 1),
       apply: (r) => {
         const out = applyResult(ref.current, r);
         ref.current = out.save;
@@ -111,7 +111,7 @@ export function SaveProvider({ children }: { children: ReactNode }) {
         }
         setSave(defaultSave());
       },
-      grantTest: () => setSave((s) => ({ ...s, completed: 50, coins: s.coins + 5000, tutorialDone: true })),
+      grantTest: () => setSave((s) => ({ ...s, completed: 100, coins: s.coins + 10000, tutorialDone: true })),
     }),
     [save, patch]
   );
